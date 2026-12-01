@@ -41,14 +41,20 @@
 <header><div class="wrap">
   <h1>Gucci Gang: SCOR Dashboard</h1>
   <p class="sub">Our performance against the incumbent supplier, one metric per SCOR pillar.</p>
+  <p class="sub">Minnesota Corn Supply · Source Link · Chain A</p>
   <nav><a href="../">Home</a><a href="./metrics.csv">Raw data (metrics.csv)</a></nav>
 </div></header>
 <main class="wrap">
   <div id="metrics" class="grid"><p class="msg">Loading metrics…</p></div>
+  <p class="flag" id="missing-pillars"></p>
   <p class="msg" id="note"></p>
+  <p class="msg">Our firm values are modeled from real company examples. Vendor-reported results are identified as vendor claims.</p>
 </main>
 <script>
 const COLUMNS = ['pillar','owner','metric','unit','incumbent_value','our_value','target','real_company','source_url','as_of'];
+
+// Expected SCOR pillars for our five-person team.
+const PILLARS = ['PLAN','SOURCE','MAKE','DELIVER','RETURN'];
 
 // Splits CSV text into rows of fields. Handles quoted fields that contain commas.
 function parseCSV(text) {
@@ -68,45 +74,154 @@ function parseCSV(text) {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num = s => { const v = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return Number.isFinite(v) ? v : null; };
+
+// Accept only valid numerical values.
+// Prevents entries such as "+/- 4%" from being treated as -4.
+const num = s => {
+  const text = String(s ?? '').trim();
+  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) return null;
+  const v = Number(text);
+  return Number.isFinite(v) ? v : null;
+};
+
+// Check that the source is a valid website URL.
+function validSource(s) {
+  try {
+    const url = new URL(s);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
 
 function card(m) {
   const them = num(m.incumbent_value), us = num(m.our_value);
+  const target = num(m.target);
+
+  const flags = [];
+
+  if (m.columnError) {
+    flags.push('Incorrect CSV column count. Check this row in metrics.csv.');
+  }
+
+  if (!validSource(m.source_url)) {
+    flags.push('Missing or invalid source URL');
+  }
+
+  if (them == null || us == null) {
+    flags.push('Missing or invalid performance value');
+  }
+
+  if (target == null) {
+    flags.push('Missing or invalid target');
+  }
+
+  const percentUnit = String(m.unit).trim() === '%';
+
+  const invalidRange = percentUnit &&
+    [them, us, target].some(v => v != null && (v < 0 || v > 100));
+
+  if (invalidRange) {
+    flags.push('Percentage values must be between 0 and 100');
+  }
+
+  const validComparison =
+    !m.columnError &&
+    !invalidRange &&
+    them != null &&
+    us != null;
+
   const max = Math.max(them ?? 0, us ?? 0) || 1;
-  const pct = v => v == null ? 0 : Math.round((v / max) * 100);
+
+  const pct = v => !validComparison || v == null
+    ? 0
+    : Math.max(0, Math.min(100, Math.round((v / max) * 100)));
+
   let change = '';
-  if (them && us != null) {
+
+  if (validComparison && them !== 0) {
     const d = ((us - them) / Math.abs(them)) * 100;
     change = `${d > 0 ? '+' : ''}${d.toFixed(0)}% vs incumbent`;
   }
-  const flags = [];
-  if (!m.source_url) flags.push('No source yet');
-  if (them == null || us == null) flags.push('Missing a value');
+
   return `<article class="card">
     <div class="pillar">${esc(m.pillar)}</div>
     <h2>${esc(m.metric) || 'Metric not chosen yet'}</h2>
     <div class="owner">${esc(m.owner)}${m.unit ? ' · ' + esc(m.unit) : ''}</div>
-    <div class="row"><span>Incumbent</span><div class="bar them"><span style="width:${pct(them)}%"></span></div><strong>${esc(m.incumbent_value) || '–'}</strong></div>
-    <div class="row"><span>Our firm</span><div class="bar us"><span style="width:${pct(us)}%"></span></div><strong>${esc(m.our_value) || '–'}</strong></div>
-    <div class="target">Target: <strong>${esc(m.target) || '–'}</strong>${change ? ' · ' + change : ''}</div>
-    <div class="src">Real example: ${esc(m.real_company) || '–'}${m.source_url ? ` · <a href="${esc(m.source_url)}" target="_blank" rel="noopener">source</a>` : ''}${m.as_of ? ' · as of ' + esc(m.as_of) : ''}</div>
-    ${flags.length ? `<div class="flag">${flags.join(' · ')}</div>` : ''}
+
+    <div class="row">
+      <span>Incumbent</span>
+      <div class="bar them">
+        <span style="width:${pct(them)}%"></span>
+      </div>
+      <strong>${them == null || m.columnError ? '–' : esc(m.incumbent_value)}</strong>
+    </div>
+
+    <div class="row">
+      <span>Our firm</span>
+      <div class="bar us">
+        <span style="width:${pct(us)}%"></span>
+      </div>
+      <strong>${us == null || m.columnError ? '–' : esc(m.our_value)}</strong>
+    </div>
+
+    <div class="target">
+      Target: <strong>${target == null || m.columnError ? '–' : esc(m.target)}</strong>${change ? ' · ' + change : ''}
+    </div>
+
+    <div class="src">
+      Real example: ${m.columnError ? 'Check CSV row' : esc(m.real_company) || '–'}
+      ${!m.columnError && validSource(m.source_url) ? ` · <a href="${esc(m.source_url)}" target="_blank" rel="noopener">source</a>` : ''}
+      ${!m.columnError && m.as_of ? ' · as of ' + esc(m.as_of) : ''}
+    </div>
+
+    ${flags.length ? `<div class="flag">${flags.map(esc).join(' · ')}</div>` : ''}
   </article>`;
 }
 
 (async function () {
   const box = document.getElementById('metrics');
   try {
-    // ME: This line loads the latest data from metrics.csv so our dashboard displays each teammate's updated metric without having to edit the HTML every time.
+    // ME: This line loads the latest data from metrics.csv so our dashboard displays each teammate's updated metric without manually editing the HTML.
     const res = await fetch('./metrics.csv?v=' + Date.now());
+
     if (!res.ok) throw new Error('Could not load metrics.csv (' + res.status + ')');
+
     const [header, ...rows] = parseCSV(await res.text());
+
+    if (!header) throw new Error('metrics.csv is empty.');
+
     const cols = header.map(h => h.toLowerCase());
+
     const missing = COLUMNS.filter(c => !cols.includes(c));
+
     if (missing.length) throw new Error('metrics.csv is missing column(s): ' + missing.join(', '));
-    const metrics = rows.map(r => Object.fromEntries(cols.map((c, i) => [c, r[i] ?? ''])));
-    box.innerHTML = metrics.length ? metrics.map(card).join('') : '<p class="msg">No rows yet. Each teammate adds one row to metrics.csv.</p>';
-    document.getElementById('note').textContent = 'Lower is better for time and cost metrics; higher is better for rates and percentages. Read each metric with its unit.';
+
+    // Check each row for incorrect column formatting.
+    const metrics = rows.map(r => ({
+      ...Object.fromEntries(cols.map((c, i) => [c, r[i] ?? ''])),
+      columnError: r.length !== cols.length
+    }));
+
+    box.innerHTML = metrics.length
+      ? metrics.map(card).join('')
+      : '<p class="msg">No rows yet. Each teammate adds one row to metrics.csv.</p>';
+
+    // Show which SCOR pillars have not been added yet.
+    const submitted = new Set(
+      metrics.map(m => String(m.pillar).trim().toUpperCase())
+    );
+
+    const missingPillars = PILLARS.filter(p => !submitted.has(p));
+
+    document.getElementById('missing-pillars').textContent =
+      missingPillars.length
+        ? 'Pending metrics: ' + missingPillars.join(', ')
+        : 'All five SCOR pillars are represented.';
+
+    document.getElementById('note').textContent =
+      'Lower is better for time, cost and error metrics; higher is generally better for delivery and accuracy rates. Read each metric with its unit.';
+
   } catch (e) {
     box.innerHTML = '<p class="msg">' + esc(e.message) + '</p>';
   }
