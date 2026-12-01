@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCOR Dashboard</title>
+<title>Gucci Gang: SCOR Dashboard</title>
 <!--
   OPMT 375 starter dashboard.
   Team: this page reads metrics.csv (in this same folder) and shows one card per teammate.
@@ -38,7 +39,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Your Firm Name: SCOR Dashboard</h1>
+  <h1>Gucci Gang: SCOR Dashboard</h1>
   <p class="sub">Our performance against the incumbent supplier, one metric per SCOR pillar.</p>
   <nav><a href="../">Home</a><a href="./metrics.csv">Raw data (metrics.csv)</a></nav>
 </div></header>
@@ -96,7 +97,7 @@ function card(m) {
 (async function () {
   const box = document.getElementById('metrics');
   try {
-    // ME: (replace this line with your own words: what does the next line do, and why does the page need it?)
+    // ME: This line loads the latest data from metrics.csv so our dashboard displays each teammate's updated metric without having to edit the HTML every time.
     const res = await fetch('./metrics.csv?v=' + Date.now());
     if (!res.ok) throw new Error('Could not load metrics.csv (' + res.status + ')');
     const [header, ...rows] = parseCSV(await res.text());
