@@ -1,0 +1,231 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gucci Gang: SCOR Dashboard</title>
+<!--
+  OPMT 375 starter dashboard.
+  Team: this page reads metrics.csv (in this same folder) and shows one card per teammate.
+  You should not need to edit the code. Edit metrics.csv, one row per teammate, each through your own pull request.
+  Change the firm name in the <h1> below, then add your own ME: comment where the page reads the file (search for "ME:").
+-->
+<style>
+  :root { --bg:#f7f6f2; --panel:#fff; --ink:#1c2430; --muted:#5f6977; --line:#dedbd3; --accent:#1f3a5f; --us:#2f7d4f; --them:#9aa4b2; --warn:#a15c00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161d; --panel:#1b212b; --ink:#e8ebf0; --muted:#9aa4b2; --line:#2d3542; --accent:#8fb3e0; --us:#5fbf86; --them:#5f6977; --warn:#e0a35a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+  header { background:var(--panel); border-bottom:1px solid var(--line); padding:24px 0 18px; }
+  h1 { margin:0; color:var(--accent); font-size:clamp(24px,5vw,34px); }
+  .sub { color:var(--muted); margin:4px 0 0; }
+  nav a { color:var(--accent); margin-right:14px; font-size:14px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); margin:22px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .pillar { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .card h2 { margin:2px 0 2px; font-size:18px; }
+  .owner { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  .row { display:grid; grid-template-columns:96px 1fr auto; gap:8px; align-items:center; font-size:14px; margin:6px 0; }
+  .bar { height:12px; border-radius:6px; background:var(--line); overflow:hidden; }
+  .bar span { display:block; height:100%; }
+  .us span { background:var(--us); } .them span { background:var(--them); }
+  .target { font-size:14px; margin-top:8px; }
+  .src { font-size:13px; margin-top:10px; color:var(--muted); word-break:break-word; }
+  .src a { color:var(--accent); }
+  .flag { color:var(--warn); font-size:13px; margin-top:6px; }
+  .msg { color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Gucci Gang: SCOR Dashboard</h1>
+  <p class="sub">Our performance against the incumbent supplier, one metric per SCOR pillar.</p>
+  <p class="sub">Minnesota Corn Supply · Source Link · Chain A</p>
+  <nav><a href="../">Home</a><a href="./metrics.csv">Raw data (metrics.csv)</a></nav>
+</div></header>
+<main class="wrap">
+  <div id="metrics" class="grid"><p class="msg">Loading metrics…</p></div>
+  <p class="flag" id="missing-pillars"></p>
+  <p class="msg" id="note"></p>
+  <p class="msg">Our firm values are modeled from real company examples. Vendor-reported results are identified as vendor claims.</p>
+</main>
+<script>
+const COLUMNS = ['pillar','owner','metric','unit','incumbent_value','our_value','target','real_company','source_url','as_of'];
+
+// Expected SCOR pillars for our five-person team.
+const PILLARS = ['PLAN','SOURCE','MAKE','DELIVER','RETURN'];
+
+// Splits CSV text into rows of fields. Handles quoted fields that contain commas.
+function parseCSV(text) {
+  const rows = []; let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i + 1];
+    if (q && c === '"' && n === '"') { field += '"'; i++; }
+    else if (c === '"') q = !q;
+    else if (c === ',' && !q) { row.push(field.trim()); field = ''; }
+    else if ((c === '\n' || c === '\r') && !q) {
+      if (c === '\r' && n === '\n') i++;
+      row.push(field.trim()); if (row.some(x => x)) rows.push(row); row = []; field = '';
+    } else field += c;
+  }
+  row.push(field.trim()); if (row.some(x => x)) rows.push(row);
+  return rows;
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Accept only valid numerical values.
+// Prevents entries such as "+/- 4%" from being treated as -4.
+const num = s => {
+  const text = String(s ?? '').trim();
+  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) return null;
+  const v = Number(text);
+  return Number.isFinite(v) ? v : null;
+};
+
+// Check that the source is a valid website URL.
+function validSource(s) {
+  try {
+    const url = new URL(s);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function card(m) {
+  const them = num(m.incumbent_value), us = num(m.our_value);
+  const target = num(m.target);
+
+  const flags = [];
+
+  if (m.columnError) {
+    flags.push('Incorrect CSV column count. Check this row in metrics.csv.');
+  }
+
+  if (!validSource(m.source_url)) {
+    flags.push('Missing or invalid source URL');
+  }
+
+  if (them == null || us == null) {
+    flags.push('Missing or invalid performance value');
+  }
+
+  if (target == null) {
+    flags.push('Missing or invalid target');
+  }
+
+  const percentUnit = String(m.unit).trim() === '%';
+
+  const invalidRange = percentUnit &&
+    [them, us, target].some(v => v != null && (v < 0 || v > 100));
+
+  if (invalidRange) {
+    flags.push('Percentage values must be between 0 and 100');
+  }
+
+  const validComparison =
+    !m.columnError &&
+    !invalidRange &&
+    them != null &&
+    us != null;
+
+  const max = Math.max(them ?? 0, us ?? 0) || 1;
+
+  const pct = v => !validComparison || v == null
+    ? 0
+    : Math.max(0, Math.min(100, Math.round((v / max) * 100)));
+
+  let change = '';
+
+  if (validComparison && them !== 0) {
+    const d = ((us - them) / Math.abs(them)) * 100;
+    change = `${d > 0 ? '+' : ''}${d.toFixed(0)}% vs incumbent`;
+  }
+
+  return `<article class="card">
+    <div class="pillar">${esc(m.pillar)}</div>
+    <h2>${esc(m.metric) || 'Metric not chosen yet'}</h2>
+    <div class="owner">${esc(m.owner)}${m.unit ? ' · ' + esc(m.unit) : ''}</div>
+
+    <div class="row">
+      <span>Incumbent</span>
+      <div class="bar them">
+        <span style="width:${pct(them)}%"></span>
+      </div>
+      <strong>${them == null || m.columnError ? '–' : esc(m.incumbent_value)}</strong>
+    </div>
+
+    <div class="row">
+      <span>Our firm</span>
+      <div class="bar us">
+        <span style="width:${pct(us)}%"></span>
+      </div>
+      <strong>${us == null || m.columnError ? '–' : esc(m.our_value)}</strong>
+    </div>
+
+    <div class="target">
+      Target: <strong>${target == null || m.columnError ? '–' : esc(m.target)}</strong>${change ? ' · ' + change : ''}
+    </div>
+
+    <div class="src">
+      Real example: ${m.columnError ? 'Check CSV row' : esc(m.real_company) || '–'}
+      ${!m.columnError && validSource(m.source_url) ? ` · <a href="${esc(m.source_url)}" target="_blank" rel="noopener">source</a>` : ''}
+      ${!m.columnError && m.as_of ? ' · as of ' + esc(m.as_of) : ''}
+    </div>
+
+    ${flags.length ? `<div class="flag">${flags.map(esc).join(' · ')}</div>` : ''}
+  </article>`;
+}
+
+(async function () {
+  const box = document.getElementById('metrics');
+  try {
+    // ME: This line loads the latest data from metrics.csv so our dashboard displays each teammate's updated metric without manually editing the HTML.
+    const res = await fetch('./metrics.csv?v=' + Date.now());
+
+    if (!res.ok) throw new Error('Could not load metrics.csv (' + res.status + ')');
+
+    const [header, ...rows] = parseCSV(await res.text());
+
+    if (!header) throw new Error('metrics.csv is empty.');
+
+    const cols = header.map(h => h.toLowerCase());
+
+    const missing = COLUMNS.filter(c => !cols.includes(c));
+
+    if (missing.length) throw new Error('metrics.csv is missing column(s): ' + missing.join(', '));
+
+    // Check each row for incorrect column formatting.
+    const metrics = rows.map(r => ({
+      ...Object.fromEntries(cols.map((c, i) => [c, r[i] ?? ''])),
+      columnError: r.length !== cols.length
+    }));
+
+    box.innerHTML = metrics.length
+      ? metrics.map(card).join('')
+      : '<p class="msg">No rows yet. Each teammate adds one row to metrics.csv.</p>';
+
+    // Show which SCOR pillars have not been added yet.
+    const submitted = new Set(
+      metrics.map(m => String(m.pillar).trim().toUpperCase())
+    );
+
+    const missingPillars = PILLARS.filter(p => !submitted.has(p));
+
+    document.getElementById('missing-pillars').textContent =
+      missingPillars.length
+        ? 'Pending metrics: ' + missingPillars.join(', ')
+        : 'All five SCOR pillars are represented.';
+
+    document.getElementById('note').textContent =
+      'Lower is better for time, cost and error metrics; higher is generally better for delivery and accuracy rates. Read each metric with its unit.';
+
+  } catch (e) {
+    box.innerHTML = '<p class="msg">' + esc(e.message) + '</p>';
+  }
+})();
+</script>
+</body>
+</html>
