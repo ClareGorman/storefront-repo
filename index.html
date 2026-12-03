@@ -1,40 +1,150 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storefront</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gucci Gang | Agricultural Supply</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
-    <h1 id="name">Loading…</h1>
-    <p class="tagline" id="tagline"></p>
-  </div>
-</header>
-<main class="wrap">
-  <section>
-    <h2>About us</h2>
-    <p id="about"></p>
-  </section>
-  <section>
-    <h2>What we offer</h2>
-    <div id="catalog" class="cards"></div>
-  </section>
-  <section>
-    <h2>How to order</h2>
-    <p id="how"></p>
-    <p><a id="contact" class="button" href="#">Contact us</a></p>
-  </section>
-  <section>
-    <h2>Team</h2>
-    <ul id="members" class="members"></ul>
-  </section>
-  <p class="err" id="err"></p>
-</main>
-<footer class="wrap small">Page content comes from <code>team.json</code> and <code>catalog.json</code> in this repo.</footer>
-<script src="app.js"></script>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab · Source Link · Chain A</p>
+        <h1 id="name">Loading...</h1>
+        <p class="tagline" id="tagline"></p>
+
+        <p class="hero-text">
+          Supplying reliable Minnesota corn with modern sourcing, dependable logistics,
+          and consistent quality for processors and business buyers.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./dashboard/">View SCOR Dashboard</a>
+          <a class="btn btn-secondary" href="#catalog">Explore Products</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="feature-box">
+          <span class="feature-label">Why partner with us</span>
+          <ul class="feature-list">
+            <li>Locally sourced Minnesota corn</li>
+            <li>Reliable order fulfillment</li>
+            <li>Quality-focused supplier relationships</li>
+            <li>Clear communication and dependable service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap intro-grid">
+        <article class="info-card">
+          <p class="section-kicker">About us</p>
+          <h2>Built for dependable agricultural supply</h2>
+          <p id="about">
+            Gucci Gang is a Minnesota-based grain supplier focused on connecting local
+            farms with processors and business customers who need quality corn and reliable service.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <p class="section-kicker">What sets us apart</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>Local</strong>
+              <span>Minnesota-focused sourcing network</span>
+            </div>
+            <div class="stat">
+              <strong>Reliable</strong>
+              <span>Dependable ordering and delivery support</span>
+            </div>
+            <div class="stat">
+              <strong>Quality</strong>
+              <span>Consistent standards for agricultural supply</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section soft-bg">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">What we offer</p>
+            <h2>Agricultural products for business buyers</h2>
+          </div>
+          <p class="section-note">
+            Our product offerings are designed for buyers who need dependable supply,
+            clear expectations, and efficient service.
+          </p>
+        </div>
+
+        <div id="catalog" class="cards"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">How we work</p>
+            <h2>Simple, professional, and supply-focused</h2>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Request your order</h3>
+            <p>Tell us what product you need, the quantity, and your timing.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Confirm supply details</h3>
+            <p>We coordinate sourcing, pricing, and delivery expectations with clarity.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Receive your shipment</h3>
+            <p>We focus on dependable fulfillment and a smooth customer experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="wrap cta-box">
+        <div>
+          <p class="section-kicker">Work with Gucci Gang</p>
+          <h2>Modern agricultural sourcing with a dependable local focus</h2>
+          <p>
+            We connect Minnesota supply with business demand through quality,
+            communication, and consistent service.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="./dashboard/">See Dashboard</a>
+          <a class="btn btn-secondary" href="#catalog">View Offerings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Gucci Gang · Minnesota Corn Supply · Source Link · Chain A</p>
+      <a href="./dashboard/">SCOR Dashboard</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
