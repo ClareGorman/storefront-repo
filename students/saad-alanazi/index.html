@@ -1,56 +1,1061 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minnesota Agricultural Delivery Weather</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gucci Gang | Source Capability</title>
+
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#183b2b;background:#f5f7f3}*{box-sizing:border-box}body{margin:0}header{background:#174b34;color:white;padding:38px max(24px,calc((100vw - 1040px)/2))}h1{font-size:clamp(27px,4vw,42px);margin:6px 0}header p{max-width:800px;color:#dbe8df;line-height:1.5}.eyebrow{color:#f4cb77;text-transform:uppercase;letter-spacing:1.2px;font-size:12px;font-weight:800}main{max-width:1100px;margin:25px auto;padding:0 20px}.panel{background:white;border:1px solid #dce5dc;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 15px #12351b0a}.toolbar{display:flex;gap:18px;align-items:end;flex-wrap:wrap}.toolbar label{font-size:13px;font-weight:700;display:block;margin:0 0 8px}select{padding:11px;border:1px solid #9eb9a7;border-radius:9px;background:white;font:inherit;min-width:220px}.small{font-size:13px;color:#526b5a}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}.stat{padding:18px;background:#eaf2eb;border-radius:12px}.stat strong{display:block;font-size:29px;margin:8px 0;color:#174b34}.stat span{font-size:13px;color:#445a4a}.warning{background:#fff4dd;color:#644712;padding:15px;border-left:4px solid #dba538;border-radius:8px;line-height:1.55}.ok{background:#e9f4ed;color:#195532;padding:15px;border-left:4px solid #4e9c6d;border-radius:8px;line-height:1.55}h2{margin:0 0 14px}svg{width:100%;height:auto;display:block} .legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;color:#506256;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}.note{font-size:12px;color:#67776b}footer{padding:25px 0 40px;color:#526456;line-height:1.6}a{color:#186b48}button{background:#174b34;color:white;border:0;border-radius:9px;padding:11px 16px;cursor:pointer;font:inherit}button:focus-visible,select:focus-visible{outline:3px solid #e2a53a}#error{color:#9c271e}
+:root {
+  font-family: Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  color: #183d2b;
+  background: #f6f4eb;
+  --green: #173d2b;
+  --gold: #d4a64b;
+  --muted: #687568;
+  --line: #dedfd1;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; line-height: 1.7; }
+
+header {
+  background: linear-gradient(115deg,#102e20,#244b32,#42613c);
+  color: white;
+  padding: 55px max(24px,calc((100vw - 1100px)/2));
+  border-bottom: 5px solid var(--gold);
+}
+
+h1 {
+  font-family: Georgia,serif;
+  font-size: clamp(36px,5vw,60px);
+  line-height: 1.15;
+  margin: 16px 0;
+}
+
+header p {
+  max-width: 850px;
+  color: #dbe8df;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #f4cb77;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  border: 1px solid #ffffff50;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: #ffffff20;
+}
+
+main {
+  max-width: 1140px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  margin: 22px 0;
+  box-shadow: 0 6px 24px #12351b0a;
+}
+
+.section-kicker {
+  color: #627b50;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 750;
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-family: Georgia,serif;
+  font-size: clamp(24px,3vw,32px);
+  line-height: 1.3;
+  margin: 0 0 18px;
+  color: var(--green);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 12px;
+}
+
+h3 { color: var(--green); }
+
+.panel p { color: var(--muted); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.stat {
+  padding: 20px;
+  background: #eaf2eb;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 29px;
+  margin: 8px 0;
+  color: #174b34;
+}
+
+.stat span {
+  font-size: 13px;
+  color: #445a4a;
+}
+
+.performance {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.performance-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid #79936a;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 24px #12351b0a;
+}
+
+.performance-card strong {
+  display: block;
+  font-size: 44px;
+  line-height: 1.3;
+  color: var(--green);
+}
+
+.performance-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.performance-card.our-firm {
+  background: var(--green);
+  border-top-color: var(--gold);
+}
+
+.performance-card.our-firm strong {
+  color: #f4cb77;
+}
+
+.performance-card.our-firm span {
+  color: #dbe8df;
+}
+
+.comparison {
+  background: #edf2e6;
+  border-left: 4px solid #79936a;
+  padding: 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.process-step {
+  background: #f5f7f0;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.process-step h3 {
+  margin: 6px 0;
+  font-size: 17px;
+}
+
+.process-step p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: #dfe8d8;
+  border-radius: 50%;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.toolbar {
+  display: flex;
+  gap: 18px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.toolbar label {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+  margin: 0 0 8px;
+}
+
+select {
+  padding: 11px;
+  border: 1px solid #9eb9a7;
+  border-radius: 9px;
+  background: white;
+  font: inherit;
+  min-width: 220px;
+  max-width: 100%;
+}
+
+.small {
+  font-size: 13px;
+  color: #526b5a;
+}
+
+.warning {
+  background: #fff4dd;
+  color: #644712;
+  padding: 15px;
+  border-left: 4px solid #dba538;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.ok {
+  background: #e9f4ed;
+  color: #195532;
+  padding: 15px;
+  border-left: 4px solid #4e9c6d;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  color: #506256;
+  font-size: 13px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.note {
+  font-size: 12px;
+  color: #67776b;
+}
+
+a { color: #186b48; }
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #315c38;
+}
+
+button {
+  background: #174b34;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e2a53a;
+  outline-offset: 3px;
+}
+
+#weather-analysis {
+  scroll-margin-top: 25px;
+}
+
+.weather-heading {
+  margin-top: 55px;
+  padding-top: 28px;
+  border-top: 2px solid var(--line);
+}
+
+.data-source {
+  padding: 25px;
+  background: #edf0e6;
+  border-radius: 10px;
+  color: #526456;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+footer {
+  background: var(--green);
+  color: #dbe8df;
+  padding: 35px max(24px,calc((100vw - 1100px)/2));
+  border-top: 4px solid var(--gold);
+  margin-top: 45px;
+  line-height: 1.6;
+}
+
+footer a {
+  color: #f4cb77;
+}
+
+footer strong {
+  font-family: Georgia,serif;
+  font-size: 26px;
+  color: #f4cb77;
+}
+
+code {
+  overflow-wrap: anywhere;
+}
+
+#error {
+  color: #9c271e;
+}
+
+@media(max-width:700px) {
+  .performance {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  nav a {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header><div class="eyebrow">OPMT 375 · Harvest to Screen</div><h1>Weather & Agricultural Deliveries</h1><p><b>Decision question:</b> Which days in the recent Minneapolis-area weather record would have warranted a review of agricultural delivery schedules?</p></header>
+
+<header>
+  <div class="eyebrow">
+    Gucci Gang · Minnesota Corn Supply · SCOR Source
+  </div>
+
+  <h1>Supplier Reliability & Agricultural Sourcing</h1>
+
+  <p>
+    Saad Alanazi · Source Capability · Chain A
+  </p>
+
+  <p>
+    Using digital supplier management and weather data
+    to improve the reliability of corn sourcing from
+    Minnesota farmers.
+  </p>
+
+  <nav aria-label="Page navigation">
+    <a href="../../">Company Website</a>
+    <a href="../../dashboard/">SCOR Dashboard</a>
+    <a href="#weather-analysis">Weather Analysis</a>
+    <a href="./ai-log.md">AI Log</a>
+  </nav>
+</header>
+
 <main>
-<section class="panel"><h2>Explore the stored weather data</h2><div class="toolbar"><div><label for="day">Choose a day</label><select id="day"><option>Loading stored CSV…</option></select></div><div><label for="metric">Chart weather variable</label><select id="metric"><option value="rain">Hourly rain (mm)</option><option value="wind">Hourly wind at 10 m (km/h)</option><option value="temp">Hourly temperature (°C)</option></select></div></div><p class="small" id="coverage">Loading…</p><p id="error" role="alert"></p></section>
-<section class="cards" aria-label="Daily weather summaries"><div class="stat"><span>Daily rainfall</span><strong id="rain">—</strong><span>Millimeters</span></div><div class="stat"><span>Daily snowfall</span><strong id="snow">—</strong><span>Centimeters</span></div><div class="stat"><span>Highest hourly wind speed</span><strong id="wind">—</strong><span>km/h, at 10 m height</span></div><div class="stat"><span>Hourly observations</span><strong id="count">—</strong><span>Entries for selected day</span></div></section>
-<section class="panel"><h2 id="chartTitle">Hourly weather</h2><div id="chart" role="img" aria-label="Hourly weather chart"></div><p class="note">Time labels are UTC (GMT) because the original file identifies GMT as its timezone. They are not Minneapolis local times.</p></section>
-<section class="panel"><h2>Delivery planning interpretation</h2><div id="decision" class="ok">Select a day to view the weather conditions.</div><p class="small">This is a screening tool, not an automatic weather safety decision. It shows historical conditions, not a forecast. A dispatcher would also check road reports, current forecasts, and company policies before changing deliveries.</p></section>
-<footer><b>Data source:</b> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, user-provided export for 44.96949°N, 93.26296°W (Minneapolis area). Original file received November 14, 2026; exact original download date and request URL were not provided. The website reads the local file <code>weather-minneapolis.csv</code>, so no live API is needed. The exported dates are October 29–November 12, 2026.<br><span class="note">Illustrative review thresholds used here: rainfall ≥ 5 mm/day, snow > 0 cm/day, or any hourly wind ≥ 25 km/h. These are classroom screening rules, not official safety thresholds.</span></footer>
+
+<!-- S8 EXIT: THE CLAIM -->
+
+<section class="panel">
+
+  <p class="section-kicker">
+    Source capability
+  </p>
+
+  <h2>Our Claim</h2>
+
+  <p>
+    Our goal is to receive at least 90% of our corn
+    orders from local farmers on time, reducing the
+    risk of supply shortages and production delays
+    for our buyers.
+  </p>
+
+</section>
+
+<!-- SCOR PERFORMANCE METRIC -->
+
+<section class="panel">
+
+  <p class="section-kicker">
+    SCOR performance metric
+  </p>
+
+  <h2>Supplier On-Time Delivery Rate</h2>
+
+  <p>
+    This metric measures the percentage of supplier
+    orders received on or before their agreed delivery date.
+  </p>
+
+  <div class="performance">
+
+    <article class="performance-card">
+      <span>Incumbent benchmark</span>
+      <strong>81%</strong>
+      <span>Comparison baseline</span>
+    </article>
+
+    <article class="performance-card our-firm">
+      <span>Gucci Gang</span>
+      <strong>93%</strong>
+      <span>Modeled performance</span>
+    </article>
+
+    <article class="performance-card">
+      <span>Performance target</span>
+      <strong>90%</strong>
+      <span>Our minimum goal</span>
+    </article>
+
+  </div>
+
+  <div class="comparison">
+    <b>Modeled improvement:</b>
+    12 percentage points, or approximately 14.8%
+    relative to the incumbent benchmark.
+  </div>
+
+  <p class="small">
+    These values match our shared SCOR dashboard.
+    The 81% incumbent benchmark requires supporting
+    evidence, and the 93% value is modeled from
+    a vendor-reported company result rather than
+    measured Gucci Gang performance.
+  </p>
+
+  <a class="button" href="../../dashboard/">
+    View Full SCOR Dashboard
+  </a>
+
+</section>
+
+<!-- S8 EXIT: HOW IT WORKS -->
+
+<section class="panel">
+
+  <p class="section-kicker">
+    Digital supplier management
+  </p>
+
+  <h2>How It Works</h2>
+
+  <p>
+    The system improves the flow of information by
+    tracking purchase orders, expected delivery dates,
+    actual delivery dates, and supplier confirmations.
+    Our sourcing team uses this information to identify
+    potential delays and coordinate with farmers.
+    An AI agent could monitor supplier emails, update
+    order records, and notify our team when a delivery
+    is at risk.
+  </p>
+
+  <div class="process">
+
+    <article class="process-step">
+
+      <span class="step-number">01</span>
+
+      <h3>Purchase Orders</h3>
+
+      <p>
+        Farmers receive orders with quantities and
+        agreed delivery dates.
+      </p>
+
+    </article>
+
+    <article class="process-step">
+
+      <span class="step-number">02</span>
+
+      <h3>Supplier Updates</h3>
+
+      <p>
+        The system collects order confirmations,
+        expected arrival dates, and delivery updates.
+      </p>
+
+    </article>
+
+    <article class="process-step">
+
+      <span class="step-number">03</span>
+
+      <h3>AI Monitoring</h3>
+
+      <p>
+        An AI agent could identify potential delays
+        from supplier messages and weather information.
+      </p>
+
+    </article>
+
+    <article class="process-step">
+
+      <span class="step-number">04</span>
+
+      <h3>Sourcing Decisions</h3>
+
+      <p>
+        Our sourcing team reviews alerts and
+        coordinates with farmers to prevent shortages.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- S8 EXIT: THE NEW CONSTRAINT -->
+
+<section class="panel">
+
+  <p class="section-kicker">
+    Implementation risk
+  </p>
+
+  <h2>The New Constraint</h2>
+
+  <div class="warning">
+    The system depends on accurate and timely information
+    from farmers, so missing or incorrect delivery updates
+    could lead to inaccurate predictions and poor
+    sourcing decisions.
+  </div>
+
+  <p>
+    To reduce this risk, our sourcing team would verify
+    important order changes and review AI-generated
+    alerts before making decisions that affect
+    suppliers or customers.
+  </p>
+
+</section>
+
+<!-- REAL COMPANY EXAMPLE -->
+
+<section class="panel">
+
+  <p class="section-kicker">
+    Real company example
+  </p>
+
+  <h2>Superior Technical Ceramics</h2>
+
+  <p>
+    Superior Technical Ceramics implemented SourceDay,
+    a digital supplier management system that helps
+    companies track purchase orders and communicate
+    with suppliers.
+  </p>
+
+  <div class="performance">
+
+    <article class="performance-card">
+
+      <span>Before implementation</span>
+
+      <strong>66%</strong>
+
+      <span>Supplier on-time delivery</span>
+
+    </article>
+
+    <article class="performance-card our-firm">
+
+      <span>After implementation</span>
+
+      <strong>93%</strong>
+
+      <span>Supplier on-time delivery</span>
+
+    </article>
+
+    <article class="performance-card">
+
+      <span>Reported improvement</span>
+
+      <strong>27</strong>
+
+      <span>Percentage points</span>
+
+    </article>
+
+  </div>
+
+  <p>
+    Gucci Gang could use a similar system to track corn
+    orders from local farmers and identify potential
+    delays before they affect our customers.
+  </p>
+
+  <p class="small">
+    <b>Source type:</b> Vendor claim. The results were
+    reported by SourceDay. Superior Technical Ceramics
+    operates in a different industry, so its results
+    are an example of what digital supplier management
+    could achieve, not a guarantee of the same results
+    in agricultural sourcing.
+  </p>
+
+  <a class="button"
+     href="https://sourceday.com/case-studies/stc-on-time-delivery-improvement/"
+     target="_blank"
+     rel="noopener">
+    View Research
+  </a>
+
+</section>
+
+<!-- EXISTING WEATHER DATA PROJECT -->
+
+<div class="weather-heading" id="weather-analysis">
+
+  <p class="section-kicker">
+    Agricultural data analysis
+  </p>
+
+  <h2>Weather & Agricultural Deliveries</h2>
+
+  <p>
+    Weather conditions can affect farmers' ability
+    to transport corn and meet expected delivery dates.
+    Historical weather data can help our sourcing team
+    understand delivery risks and identify conditions
+    that may require further review.
+  </p>
+
+  <p>
+    <b>Decision question:</b>
+    Which days in the recent Minneapolis-area weather
+    record would have warranted a review of agricultural
+    delivery schedules?
+  </p>
+
+</div>
+
+<!-- ORIGINAL INTERACTIVE WEATHER CONTROLS -->
+
+<section class="panel">
+
+  <h2>Explore the stored weather data</h2>
+
+  <div class="toolbar">
+
+    <div>
+
+      <label for="day">Choose a day</label>
+
+      <select id="day">
+        <option>Loading stored CSV…</option>
+      </select>
+
+    </div>
+
+    <div>
+
+      <label for="metric">Chart weather variable</label>
+
+      <select id="metric">
+        <option value="rain">Hourly rain (mm)</option>
+        <option value="wind">Hourly wind at 10 m (km/h)</option>
+        <option value="temp">Hourly temperature (°C)</option>
+      </select>
+
+    </div>
+
+  </div>
+
+  <p class="small" id="coverage">Loading…</p>
+
+  <p id="error" role="alert"></p>
+
+</section>
+
+<section class="cards" aria-label="Daily weather summaries">
+
+  <div class="stat">
+    <span>Daily rainfall</span>
+    <strong id="rain">—</strong>
+    <span>Millimeters</span>
+  </div>
+
+  <div class="stat">
+    <span>Daily snowfall</span>
+    <strong id="snow">—</strong>
+    <span>Centimeters</span>
+  </div>
+
+  <div class="stat">
+    <span>Highest hourly wind speed</span>
+    <strong id="wind">—</strong>
+    <span>km/h, at 10 m height</span>
+  </div>
+
+  <div class="stat">
+    <span>Hourly observations</span>
+    <strong id="count">—</strong>
+    <span>Entries for selected day</span>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2 id="chartTitle">Hourly weather</h2>
+
+  <div id="chart"
+       role="img"
+       aria-label="Hourly weather chart">
+  </div>
+
+  <p class="note">
+    Time labels are UTC (GMT) because the original
+    file identifies GMT as its timezone.
+    They are not Minneapolis local times.
+  </p>
+
+</section>
+
+<section class="panel">
+
+  <h2>Delivery planning interpretation</h2>
+
+  <div id="decision" class="ok">
+    Select a day to view the weather conditions.
+  </div>
+
+  <p class="small">
+    This is a screening tool, not an automatic weather
+    safety decision. It shows historical conditions,
+    not a forecast. A dispatcher would also check road
+    reports, current forecasts, and company policies
+    before changing deliveries.
+  </p>
+
+</section>
+
+<section class="panel">
+
+  <h2>Connection to Supplier Reliability</h2>
+
+  <p>
+    Weather information could be combined with supplier
+    order records to identify potential transportation
+    delays. Our sourcing team could use this information
+    to communicate with farmers earlier and prepare
+    alternative delivery arrangements when necessary.
+  </p>
+
+  <p class="small">
+    The weather dataset does not contain actual
+    supplier delivery records, so it cannot establish
+    our on-time delivery rate or prove that weather
+    caused specific delivery delays.
+  </p>
+
+</section>
+
+<div class="data-source">
+
+  <b>Data source:</b>
+
+  <a href="https://open-meteo.com/"
+     target="_blank"
+     rel="noopener">
+    Open-Meteo
+  </a>,
+
+  user-provided export for 44.96949°N, 93.26296°W
+  (Minneapolis area). Original file received November
+  14, 2026; exact original download date and request
+  URL were not provided.
+
+  <p>
+    The website reads the local file
+    <a href="./weather-minneapolis.csv">
+      weather-minneapolis.csv
+    </a>,
+    so no live API is needed. The exported dates
+    are October 29–November 12, 2026.
+  </p>
+
+  <p class="note">
+    Illustrative review thresholds used here:
+    rainfall ≥ 5 mm/day, snow > 0 cm/day, or any
+    hourly wind ≥ 25 km/h. These are classroom
+    screening rules, not official safety thresholds.
+  </p>
+
+</div>
+
 </main>
+
+<footer>
+
+  <strong>Gucci Gang</strong>
+
+  <p>
+    Minnesota Grain Supply · Source Capability
+  </p>
+
+  <p>
+    Saad Alanazi · OPMT 375 Digital Supply Chain
+  </p>
+
+  <p>University of St. Thomas</p>
+
+  <p>
+    <a href="../../">Company Website</a>
+    ·
+    <a href="../../dashboard/">SCOR Dashboard</a>
+    ·
+    <a href="./ai-log.md">AI Log</a>
+  </p>
+
+</footer>
+
+<!-- ORIGINAL WEATHER DATA JAVASCRIPT -->
+
 <script>
+
 // ME: The weather information comes from a saved CSV beside this HTML file, not a live weather website.
 const CSV_FILE = 'weather-minneapolis.csv';
+
 // ME: This array keeps the hourly records in the browser after the CSV loads. It does not change the saved file.
 let records = [];
+
 const el = id=>document.getElementById(id);
 const num=x=>Number(x||0);
+
 function parseCsv(s){
   const lines=s.replace(/\r/g,'').split('\n').filter(x=>x.trim()&&!x.startsWith('#'));
   const headers=lines.shift().split(',');
   const find=(prefix)=>headers.findIndex(h=>h.startsWith(prefix));
   const pos={time:find('time'),temp:find('temperature_2m'),rain:find('rain ('),snow:find('snowfall ('),wind:find('wind_speed_10m')};
+
   if(Object.values(pos).some(i=>i<0))throw Error('Stored data is missing an expected column.');
-  return lines.map(line=>{const f=line.split(',');return {time:f[pos.time],temp:num(f[pos.temp]),rain:num(f[pos.rain]),snow:num(f[pos.snow]),wind:num(f[pos.wind])}}).filter(r=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(r.time));
+
+  return lines.map(line=>{
+    const f=line.split(',');
+    return {
+      time:f[pos.time],
+      temp:num(f[pos.temp]),
+      rain:num(f[pos.rain]),
+      snow:num(f[pos.snow]),
+      wind:num(f[pos.wind])
+    }
+  }).filter(r=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(r.time));
 }
-function fmt(x,d=1){return x.toFixed(d)}
+
+function fmt(x,d=1){
+  return x.toFixed(d)
+}
+
 function renderChart(rows,metric){
+
   const w=920,h=290,left=55,right=18,top=24,bot=45,plotW=w-left-right,plotH=h-top-bot;
-  const vals=rows.map(r=>r[metric]);let lo=metric==='temp'?Math.min(0,...vals):0,hi=Math.max(...vals);
-  if(hi===lo)hi=lo+1;const nice=hi-lo;hi+=nice*.08;
-  let parts=[];for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=top+plotH-(v-lo)/(hi-lo)*plotH;parts.push(`<line x1="${left}" x2="${w-right}" y1="${y}" y2="${y}" stroke="#dfe8df"/><text x="${left-9}" y="${y+4}" font-size="12" fill="#66766b" text-anchor="end">${fmt(v)}</text>`)}
+
+  const vals=rows.map(r=>r[metric]);
+
+  let lo=metric==='temp'?Math.min(0,...vals):0,hi=Math.max(...vals);
+
+  if(hi===lo)hi=lo+1;
+
+  const nice=hi-lo;
+
+  hi+=nice*.08;
+
+  let parts=[];
+
+  for(let i=0;i<=4;i++){
+
+    const v=lo+(hi-lo)*i/4,y=top+plotH-(v-lo)/(hi-lo)*plotH;
+
+    parts.push(`<line x1="${left}" x2="${w-right}" y1="${y}" y2="${y}" stroke="#dfe8df"/><text x="${left-9}" y="${y+4}" font-size="12" fill="#66766b" text-anchor="end">${fmt(v)}</text>`)
+
+  }
+
   const barW=plotW/rows.length;
-  for(let i=0;i<rows.length;i++){let val=vals[i],y=top+plotH-(val-lo)/(hi-lo)*plotH,base=top+plotH-(0-lo)/(hi-lo)*plotH,topBar=Math.min(y,base),height=Math.max(1,Math.abs(base-y));parts.push(`<rect x="${left+i*barW+2}" y="${topBar}" width="${Math.max(2,barW-4)}" height="${height}" fill="${metric==='rain'?'#438e78':metric==='wind'?'#c78a38':'#507d9d'}"><title>${rows[i].time.slice(11)} UTC: ${val}</title></rect>`);if(i%3===0)parts.push(`<text x="${left+(i+.5)*barW}" y="${h-17}" font-size="12" fill="#566a5c" text-anchor="middle">${rows[i].time.slice(11,13)}:00</text>`)}
+
+  for(let i=0;i<rows.length;i++){
+
+    let val=vals[i],y=top+plotH-(val-lo)/(hi-lo)*plotH,base=top+plotH-(0-lo)/(hi-lo)*plotH,topBar=Math.min(y,base),height=Math.max(1,Math.abs(base-y));
+
+    parts.push(`<rect x="${left+i*barW+2}" y="${topBar}" width="${Math.max(2,barW-4)}" height="${height}" fill="${metric==='rain'?'#438e78':metric==='wind'?'#c78a38':'#507d9d'}"><title>${rows[i].time.slice(11)} UTC: ${val}</title></rect>`);
+
+    if(i%3===0)parts.push(`<text x="${left+(i+.5)*barW}" y="${h-17}" font-size="12" fill="#566a5c" text-anchor="middle">${rows[i].time.slice(11,13)}:00</text>`)
+
+  }
+
   el('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${parts.join('')}</svg>`;
+
   el('chart').setAttribute('aria-label',`${metric} values for ${rows.length} hourly observations on ${el('day').value} UTC`);
+
 }
+
 // ME: This part filters the stored records to the selected date, adds the hourly values, and redraws the chart.
-function update(){const date=el('day').value,metric=el('metric').value,rows=records.filter(r=>r.time.startsWith(date));if(!rows.length)return;
+
+function update(){
+
+  const date=el('day').value,metric=el('metric').value,rows=records.filter(r=>r.time.startsWith(date));
+
+  if(!rows.length)return;
+
   const rain=rows.reduce((a,r)=>a+r.rain,0),snow=rows.reduce((a,r)=>a+r.snow,0),wind=Math.max(...rows.map(r=>r.wind));
-  el('rain').textContent=fmt(rain)+' mm';el('snow').textContent=fmt(snow)+' cm';el('wind').textContent=fmt(wind)+' km/h';el('count').textContent=rows.length;
+
+  el('rain').textContent=fmt(rain)+' mm';
+
+  el('snow').textContent=fmt(snow)+' cm';
+
+  el('wind').textContent=fmt(wind)+' km/h';
+
+  el('count').textContent=rows.length;
+
   el('chartTitle').textContent=`${{rain:'Rainfall',wind:'Wind speed at 10 m',temp:'Temperature'}[metric]} — ${date}`;
+
   renderChart(rows,metric);
-  const reasons=[];if(rain>=5)reasons.push('rainfall reached the 5 mm/day review threshold');if(snow>0)reasons.push('snowfall was recorded');if(wind>=25)reasons.push('hourly wind reached the 25 km/h review threshold');
-  el('decision').className=reasons.length?'warning':'ok';el('decision').textContent=reasons.length?`Review deliveries for this historical day: ${reasons.join('; ')}. Check conditions and routes before changing schedules.`:'No classroom review thresholds were reached on this historical day. Actual road conditions and current forecasts would still need checking.';
+
+  const reasons=[];
+
+  if(rain>=5)reasons.push('rainfall reached the 5 mm/day review threshold');
+
+  if(snow>0)reasons.push('snowfall was recorded');
+
+  if(wind>=25)reasons.push('hourly wind reached the 25 km/h review threshold');
+
+  el('decision').className=reasons.length?'warning':'ok';
+
+  el('decision').textContent=reasons.length?`Review deliveries for this historical day: ${reasons.join('; ')}. Check conditions and routes before changing schedules.`:'No classroom review thresholds were reached on this historical day. Actual road conditions and current forecasts would still need checking.';
+
 }
-async function load(){try{const res=await fetch(CSV_FILE);if(!res.ok)throw Error('Could not load the local CSV ('+res.status+').');records=parseCsv(await res.text());if(!records.length)throw Error('No hourly rows found.');const dates=[...new Set(records.map(r=>r.time.slice(0,10)))].sort();el('day').innerHTML=dates.map(d=>`<option value="${d}">${d}</option>`).join('');el('coverage').textContent=`${records.length} hourly observations across ${dates.length} dates (${dates[0]} to ${dates.at(-1)}). Loaded from ${CSV_FILE}.`;el('day').value=dates[0];el('day').addEventListener('change',update);el('metric').addEventListener('change',update);update()}catch(e){el('error').textContent='Unable to read stored CSV. If you opened the HTML directly from your computer, use GitHub Pages or run a local web server (python -m http.server). '+e.message;el('coverage').textContent='The CSV must be in the same folder as this page.'}}
+
+async function load(){
+
+  try{
+
+    const res=await fetch(CSV_FILE);
+
+    if(!res.ok)throw Error('Could not load the local CSV ('+res.status+').');
+
+    records=parseCsv(await res.text());
+
+    if(!records.length)throw Error('No hourly rows found.');
+
+    const dates=[...new Set(records.map(r=>r.time.slice(0,10)))].sort();
+
+    el('day').innerHTML=dates.map(d=>`<option value="${d}">${d}</option>`).join('');
+
+    el('coverage').textContent=`${records.length} hourly observations across ${dates.length} dates (${dates[0]} to ${dates.at(-1)}). Loaded from ${CSV_FILE}.`;
+
+    el('day').value=dates[0];
+
+    el('day').addEventListener('change',update);
+
+    el('metric').addEventListener('change',update);
+
+    update()
+
+  }catch(e){
+
+    el('error').textContent='Unable to read stored CSV. If you opened the HTML directly from your computer, use GitHub Pages or run a local web server (python -m http.server). '+e.message;
+
+    el('coverage').textContent='The CSV must be in the same folder as this page.'
+
+  }
+
+}
+
 load();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
