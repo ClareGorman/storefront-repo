@@ -1,3 +1,3 @@
-Question: How can weather conditions affect corn transportation and delivery schedules in Minnesota?
+Question: How can historical weather data help Gucci Gang identify potential supplier delivery delays and improve corn sourcing reliability in Minnesota?
 
 Data Source: Open-Meteo Historical Weather API
