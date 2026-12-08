@@ -8,6 +8,10 @@
     h1, h2 { color: #233a5e; }
     h2 { margin-top: 32px; }
     .claim { font-size: 1.3em; font-weight: bold; background: #f1f5ec; padding: 16px; border-left: 5px solid #3e5c3a; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background: #f1f5ec; }
+    .note { font-size: 0.9em; color: #555; }
   </style>
 </head>
 <body>
@@ -16,21 +20,28 @@
   <p>Breanna Stueve · Gucci Gang, Minnesota corn supplier</p>
 
   <h2>Our claim</h2>
-  <p class="claim">Order your corn and get it within 5 days, compared with about 8 days from a typical supplier.</p>
+  <p class="claim">Most corn orders delivered within 5 days, compared with about 8 days from a typical supplier.</p>
+  <p class="note">During harvest (September to November), when trucks are in highest demand, we confirm your exact delivery date when you place your order.</p>
+
+  <h2>The proof</h2>
+  <table>
+    <tr><th></th><th>Order fulfillment cycle time</th><th>Source</th></tr>
+    <tr><td>Typical supplier (incumbent)</td><td>8 days</td><td>APQC industry benchmark, companies with mostly manual order processing</td></tr>
+    <tr><td>Real company with the system</td><td>3 days</td><td>Farmers Business Network (company-reported)</td></tr>
+    <tr><td>Our target</td><td>5 days</td><td>Set above FBN's result because bulk corn is harder to move than farm supplies</td></tr>
+  </table>
 
   <h2>How it works</h2>
   <p>This speeds up the flow of goods by improving the flow of information. When an order comes in, the system saves the order details, checks which storage site has the corn and which truck is open, and picks the fastest option. Our dispatcher approves it and the buyer gets a delivery date. An AI agent could read new orders and draft the schedule, but a person would still check it before the truck leaves.</p>
 
-  <h2>The new constraint</h2>
-  <p>If the data is wrong, like a bad inventory count, the system could send a truck to an empty bin and the delivery would be late. To prevent that, we check inventory every day and the dispatcher approves every schedule.</p>
-
-  <h2>The proof</h2>
-  <p>Coming soon.</p>
-
   <h2>Real-world example</h2>
-  <p>Coming soon.</p>
+  <p>Farmers Business Network (FBN) began using software that sees all of its inventory in real time and ships each order from the fastest location. Together with new warehouses and its own trucks, this brought most orders down to delivery in 3 days or less by 2022, and FBN kept that up through 2023. FBN ships farm supplies rather than bulk corn, and this number comes from FBN itself, which is why our target is 5 days instead of 3.</p>
+  <p class="note">Source: <a href="https://www.supplychaindive.com/news/how-farmers-business-network-sped-up-deliveries-fbn-direct/688393/">Supply Chain Dive, July 2023</a>. Incumbent benchmark: <a href="https://www.mmh.com/article/benchmarks_with_becky_partida_sales_order_automation_benefits_the_supply_ch">APQC via Modern Materials Handling</a>.</p>
+
+  <h2>The new constraint</h2>
+  <p>If the data is wrong, like a bad inventory count, the system could send a truck to an empty bin and the delivery would be late. To prevent that, we check inventory every day and the dispatcher approves every schedule. Trucks are still our bottleneck during harvest, which is why we confirm harvest delivery dates up front.</p>
 
   <h2>Our signal</h2>
-  <p>Coming soon.</p>
+  <p><a href="mn_corn_storage_decision.html">See our data page</a></p>
 </body>
 </html>
