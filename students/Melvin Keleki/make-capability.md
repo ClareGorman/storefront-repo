@@ -2,7 +2,7 @@
 
 ## The claim
 
-We use real-time moisture and dryer monitoring to help keep your corn at 15% moisture or less, with an 80% overall equipment effectiveness (OEE) target for our drying operation.
+We use real-time moisture and dryer monitoring to help keep your corn at 15% moisture or less, with an 80% overall equipment effectiveness (OEE) target for our drying operation. We’ll share the trial load’s moisture reading so your receiving team can verify that the corn meets the 15% moisture limit.
 
 ## How it works
 
