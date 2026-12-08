@@ -27,4 +27,4 @@ When a buyer adds a new supplier, setup data like grade, units, or delivery loca
 - **Source (Saad):** 
 - **Make (Melvin):** 
 - **Plan (Patrick):** 
-- **Return (Clare):** 
+- **Return (Clare):**  We provide digital lot-tracking records and aim to trace corn shipments back to their original farm in under two minutes, helping buyers resolve quality issues quickly and reducing the risk of switching suppliers.
