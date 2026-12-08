@@ -25,6 +25,6 @@ When a buyer adds a new supplier, setup data like grade, units, or delivery loca
 ### By pillar
 - **Deliver (Breanna):** We confirm a delivery date on every order and deliver most orders within 5 days, so the buyer can plan around us from day one.
 - **Source (Saad):** 
-- **Make (Melvin):** 
+- **Make (Melvin):** We target 80% OEE on our corn dryers and share the trial load’s moisture reading so buyers can verify it meets the 15% limit.
 - **Plan (Patrick):** 
 - **Return (Clare):**  We provide digital lot-tracking records and aim to trace corn shipments back to their original farm in under two minutes, helping buyers resolve quality issues quickly and reducing the risk of switching suppliers.
