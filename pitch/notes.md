@@ -24,7 +24,7 @@ When a buyer adds a new supplier, setup data like grade, units, or delivery loca
 
 ### By pillar
 - **Deliver (Breanna):** We confirm a delivery date on every order and deliver most orders within 5 days, so the buyer can plan around us from day one.
-- **Source (Saad):** 
+- **Source (Saad):** We target at least 90% supplier on-time delivery through digital supplier monitoring and early identification of weather-related risks. 
 - **Make (Melvin):** We target 80% OEE on our corn dryers and share the trial load’s moisture reading so buyers can verify it meets the 15% limit.
-- **Plan (Patrick):** We provide acurate fertilizer forecasts in order to predict demand and crop output to supply and prepare for future seasons.
+- **Plan (Patrick):** We provide accurate fertilizer forecasts in order to predict demand and crop output to supply and prepare for future seasons.
 - **Return (Clare):**  We provide digital lot-tracking records and aim to trace corn shipments back to their original farm in under two minutes, helping buyers resolve quality issues quickly and reducing the risk of switching suppliers.
