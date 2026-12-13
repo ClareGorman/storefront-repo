@@ -988,8 +988,8 @@ change = `${d > 0 ? '+' : ''}${d.toFixed(m.pillar === 'RETURN' ? 4 : 0)}% vs inc
     </h2>
 
     <div class="owner">
-      ${esc(m.owner)}${m.unit ? ' · ' + esc(m.unit) : ''}
-    </div>
+${esc(m.owner)}${m.pillar === 'RETURN' ? ' · Traceability time' : (m.unit ? ' · ' + esc(m.unit) : '')}
+</div>
 
     <div class="row">
 
@@ -1002,8 +1002,8 @@ change = `${d > 0 ? '+' : ''}${d.toFixed(m.pillar === 'RETURN' ? 4 : 0)}% vs inc
       <strong>
         ${them == null || m.columnError
           ? '–'
-          : esc(m.incumbent_value)}
-      </strong>
+: m.pillar === 'RETURN' ? (them / 1440).toFixed(1) + ' days' : esc(m.incumbent_value)}
+</strong>
 
     </div>
 
@@ -1018,8 +1018,8 @@ change = `${d > 0 ? '+' : ''}${d.toFixed(m.pillar === 'RETURN' ? 4 : 0)}% vs inc
       <strong>
         ${us == null || m.columnError
           ? '–'
-          : esc(m.our_value)}
-      </strong>
+: m.pillar === 'RETURN' ? (us * 60).toFixed(1) + ' seconds' : esc(m.our_value)}
+</strong>
 
     </div>
 
@@ -1030,15 +1030,15 @@ change = `${d > 0 ? '+' : ''}${d.toFixed(m.pillar === 'RETURN' ? 4 : 0)}% vs inc
       <strong>
         ${target == null || m.columnError
           ? '–'
-          : esc(m.target)}
-      </strong>
+: m.pillar === 'RETURN' ? esc(m.target) + ' minutes' : esc(m.target)}
+</strong>
 
       ${change ? ' · ' + change : ''}
 
     </div>
 
-    <div class="src">
-
+${m.pillar === 'RETURN' ? '<p class="msg">Based on Walmart’s reported pilot, not measured corn supplier performance. Minimum bar width is used for visibility and is not to scale. Percentage reduction compares modeled performance with the incumbent benchmark.</p>' : ''}
+      <div class="src">
       Real example:
 
       ${m.columnError
