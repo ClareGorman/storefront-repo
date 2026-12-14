@@ -1,47 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Deliver | Gucci Gang</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 750px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1, h2 { color: #233a5e; }
-    h2 { margin-top: 32px; }
-    .claim { font-size: 1.3em; font-weight: bold; background: #f1f5ec; padding: 16px; border-left: 5px solid #3e5c3a; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
-    th { background: #f1f5ec; }
-    .note { font-size: 0.9em; color: #555; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gucci Gang | Deliver Capability</title>
+<style>
+:root {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #183d2b;
+  background: #f6f4eb;
+  --green: #173d2b;
+  --gold: #d4a64b;
+  --muted: #687568;
+  --line: #dedfd1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.7; }
+header {
+  background: linear-gradient(115deg, #102e20, #244b32, #42613c);
+  color: white;
+  padding: 55px max(24px, calc((100vw - 1100px) / 2));
+  border-bottom: 5px solid var(--gold);
+}
+.eyebrow {
+  color: #f4cb77;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.15;
+  margin: 16px 0;
+}
+header p { max-width: 850px; color: #dbe8df; line-height: 1.6; }
+nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  border: 1px solid #ffffff50;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a:hover { background: #ffffff20; }
+main { max-width: 1140px; margin: 35px auto; padding: 0 20px; }
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  margin: 22px 0;
+  box-shadow: 0 6px 24px #12351b0a;
+}
+.section-kicker {
+  color: #627b50;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 750;
+  margin: 0 0 10px;
+}
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.3;
+  margin: 0 0 18px;
+  color: var(--green);
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 12px;
+}
+h3 { color: var(--green); }
+.panel p { color: var(--muted); }
+.claim {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.4;
+  color: var(--green) !important;
+  margin: 0;
+}
+.performance {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+.performance-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid #79936a;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 24px #12351b0a;
+}
+.performance-card strong {
+  display: block;
+  font-size: 44px;
+  line-height: 1.3;
+  color: var(--green);
+}
+.performance-card span { color: var(--muted); font-size: 14px; }
+.performance-card.our-firm { background: var(--green); border-top-color: var(--gold); }
+.performance-card.our-firm strong { color: #f4cb77; }
+.performance-card.our-firm span { color: #dbe8df; }
+.comparison {
+  background: #edf2e6;
+  border-left: 4px solid #79936a;
+  padding: 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+}
+.process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.process-step {
+  background: #f5f7f0;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 10px;
+}
+.process-step h3 { margin: 6px 0; font-size: 17px; }
+.process-step p { font-size: 14px; margin-bottom: 0; }
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: #dfe8d8;
+  border-radius: 50%;
+  color: var(--green);
+  font-weight: 800;
+}
+.toolbar { display: flex; gap: 18px; align-items: end; flex-wrap: wrap; }
+.toolbar label { font-size: 13px; font-weight: 700; display: block; margin: 0 0 8px; }
+select, input[type="date"] {
+  padding: 11px;
+  border: 1px solid #9eb9a7;
+  border-radius: 9px;
+  background: white;
+  font: inherit;
+  min-width: 220px;
+  max-width: 100%;
+}
+.timeline { margin: 26px 0 8px; }
+.track-label { font-size: 14px; font-weight: 700; margin: 14px 0 6px; color: var(--green); }
+.track { background: #eef1e8; border-radius: 8px; height: 34px; position: relative; overflow: hidden; }
+.bar {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: width .4s ease;
+}
+.bar.incumbent { background: #c9cbb8; color: #3f4a3f; }
+.bar.ours { background: var(--green); color: #f4cb77; }
+.result { margin-top: 18px; }
+.warning {
+  background: #fff4dd;
+  color: #644712;
+  padding: 15px;
+  border-left: 4px solid #dba538;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.ok {
+  background: #e9f4ed;
+  color: #195532;
+  padding: 15px;
+  border-left: 4px solid #4e9c6d;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.small { font-size: 13px; color: #526b5a; }
+.note { font-size: 12px; color: #67776b; }
+a { color: #186b48; }
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 6px 8px 0 0;
+}
+.button:hover { background: #315c38; }
+select:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid #e2a53a;
+  outline-offset: 3px;
+}
+footer {
+  background: var(--green);
+  color: #dbe8df;
+  padding: 35px max(24px, calc((100vw - 1100px) / 2));
+  border-top: 4px solid var(--gold);
+  margin-top: 45px;
+  line-height: 1.6;
+}
+footer a { color: #f4cb77; }
+footer strong { font-family: Georgia, serif; font-size: 26px; color: #f4cb77; }
+@media (max-width: 700px) {
+  .performance { grid-template-columns: 1fr; }
+  .panel { padding: 20px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  select, input[type="date"] { width: 100%; }
+}
+</style>
 </head>
 <body>
-  <p><a href="../../">← Back to Gucci Gang home</a></p>
-  <h1>Deliver: Order Fulfillment Cycle Time</h1>
-  <p>Breanna Stueve · Gucci Gang, Minnesota corn supplier</p>
 
-  <h2>Our claim</h2>
-  <p class="claim">Most corn orders delivered within 5 days, compared with about 8 days from a typical supplier.</p>
-  <p class="note">During harvest (September to November), when trucks are in highest demand, we confirm your exact delivery date when you place your order.</p>
+<header>
+  <div class="eyebrow">Gucci Gang · Minnesota Corn Supply · SCOR Deliver</div>
+  <h1>Fast, Predictable Corn Delivery</h1>
+  <p>Breanna Stueve · Deliver Capability · Chain A</p>
+  <p>Using order tracking and delivery scheduling so your corn shows up when we say it will.</p>
+  <nav aria-label="Page navigation">
+    <a href="../../">Company Website</a>
+    <a href="../../dashboard/">SCOR Dashboard</a>
+    <a href="./mn_corn_storage_decision.html">Corn Production Data</a>
+    <a href="./ai-log.md">AI Log</a>
+  </nav>
+</header>
 
-  <h2>The proof</h2>
-  <table>
-    <tr><th></th><th>Order fulfillment cycle time</th><th>Source</th></tr>
-    <tr><td>Typical supplier (incumbent)</td><td>8 days</td><td>APQC industry benchmark, companies with mostly manual order processing</td></tr>
-    <tr><td>Real company with the system</td><td>3 days</td><td>Farmers Business Network (company-reported)</td></tr>
-    <tr><td>Our target</td><td>5 days</td><td>Set above FBN's result because bulk corn is harder to move than farm supplies</td></tr>
-  </table>
+<main>
 
-  <h2>How it works</h2>
-  <p>This speeds up the flow of goods by improving the flow of information. When an order comes in, the system saves the order details, checks which storage site has the corn and which truck is open, and picks the fastest option. Our dispatcher approves it and the buyer gets a delivery date. An AI agent could read new orders and draft the schedule, but a person would still check it before the truck leaves.</p>
+  <!-- THE CLAIM -->
+  <section class="panel">
+    <p class="section-kicker">Deliver capability</p>
+    <h2>Our Claim</h2>
+    <p class="claim">Most corn orders delivered within 5 days, compared with about 8 days from a typical supplier.</p>
+    <p>Every order comes with a confirmed delivery date. During harvest (September to November), when trucks are in highest demand, we lock in your delivery date when you place your order.</p>
+  </section>
 
-  <h2>Real-world example</h2>
-  <p>Farmers Business Network (FBN) began using software that sees all of its inventory in real time and ships each order from the fastest location. Together with new warehouses and its own trucks, this brought most orders down to delivery in 3 days or less by 2022, and FBN kept that up through 2023. FBN ships farm supplies rather than bulk corn, and this number comes from FBN itself, which is why our target is 5 days instead of 3.</p>
-  <p class="note">Source: <a href="https://www.supplychaindive.com/news/how-farmers-business-network-sped-up-deliveries-fbn-direct/688393/">Supply Chain Dive, July 2023</a>. Incumbent benchmark: <a href="https://www.mmh.com/article/benchmarks_with_becky_partida_sales_order_automation_benefits_the_supply_ch">APQC via Modern Materials Handling</a>.</p>
+  <!-- THE PROOF -->
+  <section class="panel">
+    <p class="section-kicker">SCOR performance metric</p>
+    <h2>Order Fulfillment Cycle Time</h2>
+    <p>This metric measures the number of days from when your order is confirmed to when the corn is delivered. Lower is better.</p>
+    <div class="performance">
+      <article class="performance-card">
+        <span>Typical supplier</span>
+        <strong>8 days</strong>
+        <span>Industry benchmark (APQC)</span>
+      </article>
+      <article class="performance-card our-firm">
+        <span>Real company with the system</span>
+        <strong>3 days</strong>
+        <span>FBN, company-reported</span>
+      </article>
+      <article class="performance-card">
+        <span>Our promise</span>
+        <strong>5 days</strong>
+        <span>Target for most orders</span>
+      </article>
+    </div>
+    <div class="comparison">
+      <b>What this means for you:</b> about 3 fewer days waiting on each order, a cut of roughly 37% compared with a typical supplier.
+    </div>
+    <p class="small">These values match our shared SCOR dashboard. The 8-day benchmark is the median for companies with mostly manual order processing in APQC's cross-industry benchmark, so it covers all industries, not just grain. The 3-day figure is reported by FBN itself, and FBN ships farm supplies rather than bulk corn. That's why we promise 5 days instead of 3.</p>
+    <a class="button" href="../../dashboard/">View Full SCOR Dashboard</a>
+  </section>
 
-  <h2>The new constraint</h2>
-  <p>If the data is wrong, like a bad inventory count, the system could send a truck to an empty bin and the delivery would be late. To prevent that, we check inventory every day and the dispatcher approves every schedule. Trucks are still our bottleneck during harvest, which is why we confirm harvest delivery dates right away.</p>
+  <!-- INTERACTIVE: DELIVERY PLANNER -->
+  <section class="panel">
+    <p class="section-kicker">Plan your next order</p>
+    <h2>When Would Your Corn Arrive?</h2>
+    <p>Pick an order date to compare a typical supplier's 8-day cycle time with our 5-day target.</p>
+    <div class="toolbar">
+      <div>
+        <label for="orderDate">Order confirmed on</label>
+        <input type="date" id="orderDate">
+      </div>
+    </div>
+    <div class="timeline" aria-live="polite">
+      <div class="track-label">Typical supplier (8 days)</div>
+      <div class="track"><div class="bar incumbent" id="barIncumbent" style="width:100%"></div></div>
+      <div class="track-label">Gucci Gang target (5 days)</div>
+      <div class="track"><div class="bar ours" id="barOurs" style="width:62.5%"></div></div>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <p class="note">Estimates use average cycle times, not guaranteed dates. Your confirmed date comes with every order.</p>
+  </section>
 
-  <h2>Our signal</h2>
-  <p><a href="mn_corn_storage_decision.html">See our data page</a></p>
+  <!-- HOW IT WORKS -->
+  <section class="panel">
+    <p class="section-kicker">Order tracking and delivery scheduling</p>
+    <h2>How It Works</h2>
+    <p>This speeds up the flow of goods by improving the flow of information. When an order comes in, the system saves the order details, checks which storage site has the corn and which truck is open, and picks the fastest option. Our dispatcher approves it and you get a delivery date. An AI agent could read new orders and draft the schedule, but a person still checks it before the truck leaves.</p>
+    <div class="process">
+      <article class="process-step">
+        <span class="step-number">01</span>
+        <h3>Order Received</h3>
+        <p>We record the quantity, grade, delivery location, and order date.</p>
+      </article>
+      <article class="process-step">
+        <span class="step-number">02</span>
+        <h3>Inventory Check</h3>
+        <p>The system checks how much corn each of our storage sites has.</p>
+      </article>
+      <article class="process-step">
+        <span class="step-number">03</span>
+        <h3>Truck Scheduling</h3>
+        <p>It picks the fastest site and open truck, and drafts a delivery schedule.</p>
+      </article>
+      <article class="process-step">
+        <span class="step-number">04</span>
+        <h3>Dispatcher Approval</h3>
+        <p>Our dispatcher approves the plan and sends you a confirmed delivery date.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- REAL-WORLD EXAMPLE -->
+  <section class="panel">
+    <p class="section-kicker">Real-world example</p>
+    <h2>What Farmers Business Network Changed</h2>
+    <p>Farmers Business Network (FBN) began using software that sees all of its inventory in real time and ships each order from the fastest location, not just the nearest one. Together with new warehouses and its own trucks, this brought most FBN Direct orders down to delivery in 3 days or less by 2022, and FBN kept that up through 2023.</p>
+    <p class="small">FBN reported this result itself, and it also credits its own truck fleet for part of the improvement. We treat the 3-day figure as a company claim, not proven performance for corn.</p>
+    <a class="button" href="https://www.supplychaindive.com/news/how-farmers-business-network-sped-up-deliveries-fbn-direct/688393/" target="_blank" rel="noopener">Read the Supply Chain Dive Article</a>
+    <a class="button" href="https://www.mmh.com/article/benchmarks_with_becky_partida_sales_order_automation_benefits_the_supply_ch" target="_blank" rel="noopener">View the APQC Benchmark</a>
+  </section>
+
+  <!-- THE NEW CONSTRAINT -->
+  <section class="panel">
+    <p class="section-kicker">Risk we manage</p>
+    <h2>The New Constraint</h2>
+    <div class="warning">
+      <b>The risk:</b> the system is only as good as its data. If an inventory count or order detail is wrong, it could send a truck to an empty bin and your delivery would be late.
+    </div>
+    <p></p>
+    <div class="ok">
+      <b>How we manage it:</b> we check inventory every day, and our dispatcher approves every schedule, including any the AI agent drafts. Trucks are still our bottleneck during harvest, which is why we confirm harvest delivery dates when you order.
+    </div>
+  </section>
+
+  <!-- SIGNAL -->
+  <section class="panel">
+    <p class="section-kicker">Our signal</p>
+    <h2>The Public Data We Watch</h2>
+    <p>We watch Minnesota corn production from USDA. Bigger harvests mean more corn moving through our storage sites and more demand for trucks, which tells us when delivery times are most at risk.</p>
+    <a class="button" href="./mn_corn_storage_decision.html">View Our Corn Production Data</a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Gucci Gang</strong><br>
+  Supplying quality Minnesota corn to businesses and processors.<br>
+  <a href="../../">Back to Company Website</a> · <a href="../../dashboard/">SCOR Dashboard</a>
+</footer>
+
+<script>
+// Delivery planner: compares the 8-day incumbent benchmark with our 5-day target.
+const INCUMBENT_DAYS = 8;
+const OUR_DAYS = 5;
+const input = document.getElementById("orderDate");
+const result = document.getElementById("result");
+
+function addDays(date, days) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + days);
+  return d;
+}
+
+function fmt(d) {
+  return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+
+function update() {
+  if (!input.value) return;
+  const [y, m, day] = input.value.split("-").map(Number);
+  const start = new Date(y, m - 1, day);
+  const theirs = addDays(start, INCUMBENT_DAYS);
+  const ours = addDays(start, OUR_DAYS);
+  document.getElementById("barIncumbent").textContent = "Arrives about " + fmt(theirs);
+  document.getElementById("barOurs").textContent = "Arrives about " + fmt(ours);
+
+  const month = start.getMonth(); // 8 = Sep, 9 = Oct, 10 = Nov
+  if (month >= 8 && month <= 10) {
+    result.innerHTML = '<div class="warning"><b>Harvest season:</b> trucks are in highest demand, so we confirm your exact delivery date when you place this order instead of relying on the 5-day average.</div>';
+  } else {
+    result.innerHTML = '<div class="ok"><b>About ' + (INCUMBENT_DAYS - OUR_DAYS) + ' days sooner</b> than a typical supplier, with a confirmed delivery date on your order.</div>';
+  }
+}
+
+const today = new Date();
+input.value = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+input.addEventListener("change", update);
+update();
+</script>
+
 </body>
 </html>
