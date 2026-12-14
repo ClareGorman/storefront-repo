@@ -44,3 +44,44 @@ I committed the updated code to GitHub and opened my published webpage in Chrome
 
 ### What I Learned
 I learned that just because a webpage displays correctly does not mean it is retrieving its data from the correct location. I also learned how important it is to understand and test AI-generated code instead of assuming it works correctly.
+
+## Additional AI Use – Final RETURN Capability and Team Dashboard
+
+### AI Tool Used: ChatGPT
+
+### Prompts
+
+- How can I develop a capability for the RETURN pillar?
+- How can I improve my capability page?
+- Why does my dashboard show a nearly invisible green bar?
+- Can we fix the percentage and make the dashboard easier to understand?
+- Can you rewrite my presentation script and make it sound more like me?
+- What else do I need to complete for the final project?
+
+### How I Used AI
+
+I used ChatGPT to help develop my digital lot traceability capability, explain my performance metric, improve my capability page, and prepare my final presentation script. I also used AI to help edit the HTML and JavaScript code for our team dashboard.
+
+### What Went Wrong
+
+One issue was that the original wording made it sound like our firm had already achieved the same traceability performance as Walmart. However, the 2.2-second result came from Walmart's reported mango traceability pilot, not actual performance at our Minnesota corn supply firm.
+
+Another issue was that the dashboard rounded my percentage reduction to negative 100%, and my green performance bar appeared invisible. The numbers were also difficult to understand because they were displayed entirely in minutes.
+
+### How I Fixed It
+
+I revised my capability page to explain that Walmart's results were used as a benchmark and that our two-minute target has not yet been proven at our firm.
+
+I also updated the dashboard to display the incumbent benchmark in days, modeled performance in seconds, and our target in minutes. I added a disclaimer explaining the modeled results and the minimum bar width used for visibility.
+
+### How I Checked It
+
+I compared the dashboard values with the numbers on my capability page and checked the time conversions. I submitted my changes through pull requests #25 and #26, which were reviewed and approved by a teammate before being merged.
+
+I also opened the published dashboard in Chrome and verified that my updated numbers appeared correctly and that my teammates' cards appeared unchanged.
+
+### What I Learned
+
+I learned that AI can help with research, coding, and communicating information, but it can also make results sound more certain than they actually are. It is important to distinguish between real-world examples, modeled performance, and actual company results.
+
+I also learned that presenting accurate data is not enough if the buyer cannot easily understand it. Making the dashboard clearer helped communicate the value of digital traceability without changing the underlying data.
