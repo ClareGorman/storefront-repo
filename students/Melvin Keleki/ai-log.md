@@ -197,3 +197,43 @@ I attached a screenshot showing `README.md` in `students/Melvin Keleki/`.
 The AI put the county averages directly into the first version of `index.html`. The draft also had no dropdown or chart. The assignment asks for the chart to update when the selected year changes and for the final page to load its numbers from a separate data file.
 
 To verify where the draft's numbers were stored, open the first version of `index.html` in the GitHub commit history and look for Mower County's `39,484,500` bushels inside an `<li>` tag.
+
+## Final project updates
+
+### Checking the Make capability against our Company Profile
+
+**Prompt:** “you don't remember my company profile? we worked on it before.”
+
+**What AI produced:** An earlier draft assumed we operated a corn packaging line. When I asked about the Company Profile, AI identified grain drying and conditioning as a better fit.
+
+**What I changed:** I revised my capability to focus on corn drying. I kept Kellogg’s cereal packaging operation as an outside example of equipment monitoring.
+
+### Evaluating the OEE comparison
+
+**Prompt:** “is this a credible source?”
+
+**What AI produced:** An explanation of where the 71.16% OEE figure came from and what the study could support.
+
+**What I decided:** I used 71.16% as an incumbent proxy because I didn’t have the supplier’s actual operating data. The study covered two soybean dryers at one facility. I labeled the Kellogg’s 80% figure as vendor-reported and used it to inform our modeled value and target.
+
+### Responding to the buyer objection
+
+**Prompt:** “complete S9 Exit Assignment. I have attached a screenshot of the instructions/expectations and have uploaded a raw file of our current code/interface”
+
+**What AI produced:** A draft objection about whether the first load would meet the 15% moisture limit, along with a suggested page revision.
+
+**What I changed:** I chose a one-sentence revision and committed it to my capability page. It says we’ll share the trial load’s moisture reading so the buyer’s receiving team can check it against the 15% limit.
+
+### Fixing the storefront link
+
+**Prompt:** “I did it and it looks the same”
+
+**What AI produced:** A live check of the Make button after I updated its destination.
+
+**What I changed:** I changed the homepage link to open make-capability.html. The live check confirmed that the button opened my capability page. The corn sourcing chart stayed on its own page.
+
+### Editing this log
+
+**Prompt:** “Ok please edit my entries.”
+
+**What AI produced:** A revised set of entries that explains what AI drafted and what I changed or decided.
